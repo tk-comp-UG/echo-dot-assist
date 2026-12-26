@@ -1,5 +1,5 @@
 # Builds every model, runs the PC tests, and publishes the update bundles that online updates install (src/hassmic/update.c).
-#   push to main     prerelease  v<version>-beta  (the "beta" channel)
+#   push to main     build and test only: this fork publishes no betas (upstream does: v<version>-beta)
 #   push to release  release     v<version>       (the "release" channel)
 #   pull request     build and test only
 # A beta is skipped when no model's bundle holds anything new (scripts/content-id.sh): CI, test and doc changes.
@@ -50,7 +50,7 @@ jobs:
           case "$version" in 20[0-9][0-9].[01][0-9].[0-3][0-9].[0-9][0-9][0-9][0-9][0-9][0-9]) ;; *) echo "::error::odd version '$version'"; exit 1;; esac
           if [ "$GITHUB_REF" = refs/heads/release ]; then tag=v$version prerelease=false; else tag=v$version-beta prerelease=true; fi
           publish=false
-          if [ "$GITHUB_EVENT_NAME" = push ] && { [ "$GITHUB_REF" = refs/heads/main ] || [ "$GITHUB_REF" = refs/heads/release ]; }; then
+          if [ "$GITHUB_EVENT_NAME" = push ] && [ "$GITHUB_REF" = refs/heads/release ]; then
               publish=true
               # a run again for the same commit (re-run, or a push that only moved the branch back)
               if git rev-parse -q --verify "refs/tags/$tag" > /dev/null; then echo "::notice::$tag is published already"; publish=false; fi

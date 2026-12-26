@@ -199,7 +199,8 @@ omnivoice==0.2.1 torch==2.9.1 torchaudio==2.9.1 transformers==5.16.1 num2words`;
 `.github/workflows/build.yml` builds every model, runs the PC tests and publishes the update bundles that online
 updates install (`src/hassmic/update.c`):
 
-- a push to `main` publishes `v<version>-beta` (a prerelease: the `beta` channel);
+- a push to `main` builds and tests only: this fork publishes no betas (upstream publishes `v<version>-beta`, a
+  prerelease: the `beta` channel);
 - a push to `release` publishes `v<version>` (the `release` channel);
 - pull requests build and test only.
 
